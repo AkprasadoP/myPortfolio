@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import { experiences } from "@/data/site";
-import { ComicReveal } from "@/components/ui/ComicReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { cn } from "@/lib/utils";
+
+const ROLE_COLORS = ["var(--pop-yellow)", "var(--pop-blue)", "var(--pop-red)"];
 
 export const ExperienceSection = () => {
   const [openId, setOpenId] = useState(experiences[0]?.id ?? null);
@@ -13,125 +15,81 @@ export const ExperienceSection = () => {
   };
 
   return (
-    <section id="experience" className="scroll-mt-24">
-      <SectionHeading ordinal="02" kicker="Patrol log" title="Experience" sub={`${experiences.length} roles · most recent first`} />
-      <ComicReveal className="panel accent-red">
-
-        <div className="divide-y divide-line">
-          {experiences.map((exp) => {
+    <section id="experience" className="band">
+      <div className="wrap">
+        <SectionHeading
+          kicker="Patrol log"
+          title="Experience"
+          sub="SDE-1 at Classplus, after internships in backend, AI and security."
+        />
+        <div>
+          {experiences.map((exp, i) => {
             const open = openId === exp.id;
             return (
-              <article key={exp.id} className="text-left">
-                <button
-                  type="button"
-                  onClick={() => toggle(exp.id)}
-                  aria-expanded={open}
-                  className={`spidey-sense flex w-full items-center gap-3 border border-transparent px-4 py-3 text-left transition-colors sm:px-5 ${
-                    open
-                      ? "bg-inset/60 text-fg"
-                      : "text-muted hover:bg-inset/40 hover:text-fg"
-                  }`}
-                >
-                  <span className="shrink-0 font-mono text-[10px] text-dim">
-                    {exp.id}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate font-mono text-[11px] tracking-[0.04em] sm:text-sm sm:tracking-[0.06em]">
-                    <span className="text-cream">
-                      {exp.company.toUpperCase()}
+              <article
+                key={exp.id}
+                className={cn("role", open && "role--open")}
+                style={{ "--role-color": ROLE_COLORS[i % ROLE_COLORS.length] }}
+              >
+                <h3>
+                  <button
+                    type="button"
+                    onClick={() => toggle(exp.id)}
+                    aria-expanded={open}
+                    aria-controls={`role-${exp.id}`}
+                    className="role__bar"
+                  >
+                    <span className="role__company">{exp.company}</span>
+                    <span className="role__facts">
+                      <b>{exp.title}</b>
+                      <br />
+                      {exp.duration} · {exp.location}
                     </span>
-                    <span className="text-dim"> — </span>
-                    <span className="uppercase">{exp.title}</span>
-                    {!exp.current && (
-                      <span className="hidden text-dim sm:inline">
-                        {" "}
-                        — {exp.duration}
-                      </span>
-                    )}
-                  </span>
-                  {exp.current && (
-                    <span className="shrink-0 border border-spidey-red/60 px-1.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-spidey-red">
-                      CURRENT
+                    <span className="role__toggle" aria-hidden="true">
+                      <Plus size={24} strokeWidth={2.5} />
                     </span>
-                  )}
-                  <ChevronDown
-                    size={14}
-                    className={`shrink-0 text-dim transition-transform duration-200 ${
-                      open ? "rotate-180 text-cream" : ""
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
+                  </button>
+                </h3>
 
                 <AnimatePresence initial={false}>
                   {open && (
                     <motion.div
-                      key={`${exp.id}-body`}
-                      initial={{ opacity: 0, y: 6 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -4 }}
-                      transition={{ duration: 0.2 }}
-                      className="border-t border-line px-5 pb-5 pt-4 sm:px-7 sm:pb-7"
+                      id={`role-${exp.id}`}
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
                     >
-                      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+                      <div className="role__body">
                         <div>
-                          <h3 className="font-display text-3xl uppercase leading-none text-fg">
-                            {exp.company}
-                          </h3>
-                          <p className="mt-1 font-mono text-xs text-muted">
-                            {exp.title}
+                          <p className="max-w-[38ch] text-xl font-medium leading-snug tracking-tight">
+                            {exp.summary}
                           </p>
+                          <ul className="mt-6 flex flex-wrap gap-2">
+                            {exp.annotations.map((ann) => (
+                              <li key={ann.label} className="pill pill--sm">
+                                {ann.label}: <b className="font-bold">{ann.value}</b>
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                        <div className="font-mono text-[11px] text-dim sm:text-right">
-                          <p>{exp.location}</p>
-                          <p
-                            className={
-                              exp.current ? "text-spidey-red" : "text-muted"
-                            }
-                          >
-                            {exp.duration}
+                        <div>
+                          <ul className="space-y-3 text-[16px] leading-relaxed">
+                            {exp.achievements.map((item) => (
+                              <li key={item.area} className="flex gap-3">
+                                <span className="mt-[0.62em] h-2 w-2 shrink-0 rounded-full bg-ink" aria-hidden="true" />
+                                <span>
+                                  <b className="font-bold">{item.area}.</b> {item.text}
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="mt-5 font-mono text-[13px] text-muted">
+                            {exp.technologies.join(" / ")}
                           </p>
                         </div>
                       </div>
-
-                      {exp.summary && (
-                        <p className="mb-4 max-w-3xl font-body text-sm leading-relaxed text-fg">
-                          {exp.summary}
-                        </p>
-                      )}
-
-                      {exp.annotations?.length > 0 && (
-                        <div className="mb-4 flex flex-wrap gap-2">
-                          {exp.annotations.map((ann) => (
-                            <span
-                              key={`${exp.id}-${ann.label}`}
-                              className="border border-line bg-inset px-2 py-1 font-mono text-[11px] text-muted"
-                            >
-                              <span className="text-dim">{ann.label}:</span>{" "}
-                              <span className="text-cream">{ann.value}</span>
-                            </span>
-                          ))}
-                        </div>
-                      )}
-
-                      {exp.achievements?.length > 0 && (
-                        <ul className="mb-4 space-y-2">
-                          {exp.achievements.map((item) => (
-                            <li
-                              key={item}
-                              className="flex gap-2 font-body text-sm leading-relaxed text-muted"
-                            >
-                              <span className="mt-[0.6em] h-1 w-1 shrink-0 rotate-45 bg-spidey-red" aria-hidden="true" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                      {exp.technologies?.length > 0 && (
-                        <p className="font-mono text-[11px] text-dim">
-                          {exp.technologies.join(" · ")}
-                        </p>
-                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -139,7 +97,7 @@ export const ExperienceSection = () => {
             );
           })}
         </div>
-      </ComicReveal>
+      </div>
     </section>
   );
 };

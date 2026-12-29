@@ -195,7 +195,7 @@ const ArchitectureView = () => {
 
       <div className="lp-controls">
         <button type="button" onClick={start} disabled={running} className="btn-system btn-system-primary">
-          {running ? "Tracing…" : step >= 0 ? "Replay event ↻" : "Trace one answer →"}
+          {running ? "Tracing…" : step >= 0 ? "Replay" : "Trace one answer"}
         </button>
         <p className="lp-caption" aria-live="polite">
           {current ? (
@@ -204,7 +204,7 @@ const ArchitectureView = () => {
               {current.text}
             </>
           ) : (
-            "PostgreSQL owns persistent state — it stands tallest. Redis distributes committed events between instances. Each instance only talks to the sockets it holds."
+            "PostgreSQL owns persistent state, so it stands tallest. Redis distributes committed events between instances. Each instance only talks to the sockets it holds."
           )}
         </p>
       </div>
@@ -264,7 +264,7 @@ const RaceView = () => {
       </p>
       <div className="lp-controls lp-controls--top">
         <button type="button" onClick={() => run("A")} disabled={running} className="btn-system btn-system-primary">
-          Run race →
+          Run the race
         </button>
         <button type="button" onClick={() => run(first === "A" ? "B" : "A")} disabled={running} className="btn-system">
           Swap who locks first
@@ -289,12 +289,12 @@ const FailureView = () => {
       </p>
       <div className="lp-controls lp-controls--top">
         <button type="button" onClick={start} disabled={running} className="btn-system btn-system-primary">
-          {index >= 0 && !running ? "Replay crash ↻" : "Simulate crash →"}
+          {index >= 0 && !running ? "Replay the crash" : "Simulate a crash"}
         </button>
       </div>
       <Sequence lanes={failLanes} steps={failSteps} index={index} />
       <p className="lp-note">
-        <span className="text-spidey-red">known limit</span> · {failNote}
+        <b className="text-spidey-red">Known limit.</b> {failNote}
       </p>
     </div>
   );
@@ -311,27 +311,21 @@ export const LivePulseDeepDive = () => {
   const { View } = TABS.find((t) => t.id === tab);
 
   return (
-    <div id="livepulse-deep-dive" className="panel accent-red mt-8 scroll-mt-24">
-      <div className="panel-header">
-        <span>Case file 01 · LivePulse — architecture deep dive</span>
-        <span>distributed systems · concurrency</span>
-      </div>
-
-      <div className="p-5 sm:p-7">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h3 className="font-display text-3xl uppercase leading-none text-fg sm:text-4xl">
-              How LivePulse stays correct
-            </h3>
-            <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-              Real-time engagement infrastructure for live classes. Three
-              views of what is actually implemented — press play on each.
-            </p>
-          </div>
+    <div id="livepulse-deep-dive" className="band theme-ink">
+      <div className="wrap">
+        <p className="caption-box">Case file 01: LivePulse</p>
+        <div className="section-head__row">
+          <h3 className="font-display text-[clamp(2.7rem,7vw,6rem)] uppercase leading-[0.98]">
+            How it stays correct
+          </h3>
+          <p className="section-head__sub">
+            Real-time infrastructure for live classes. Three views of what is
+            actually implemented. Press play on each.
+          </p>
         </div>
 
         <div className="lp-tabs" role="tablist" aria-label="LivePulse deep dive">
-          {TABS.map((t, i) => (
+          {TABS.map((t) => (
             <button
               key={t.id}
               type="button"
@@ -340,7 +334,6 @@ export const LivePulseDeepDive = () => {
               onClick={() => setTab(t.id)}
               className={cn("lp-tab", tab === t.id && "lp-tab--active")}
             >
-              <span className="lp-tab__n">{String(i + 1).padStart(2, "0")}</span>
               {t.label}
             </button>
           ))}
@@ -350,13 +343,14 @@ export const LivePulseDeepDive = () => {
           <View key={tab} />
         </div>
 
-        <div className="mt-10 border-t border-line pt-6">
-          <p className="meta-label mb-4">Engineering decisions</p>
-          <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-14 lg:mt-20">
+          <h4 className="text-xl font-bold">Engineering decisions</h4>
+          {/* five cards: the first takes two columns so no cell is left empty */}
+          <ul className="lp-decisions mt-5">
             {decisions.map((d) => (
-              <li key={d.title} className="bg-panel p-4">
-                <p className="text-sm font-semibold text-fg">{d.title}</p>
-                <p className="mt-1 text-[13px] leading-relaxed text-muted">{d.body}</p>
+              <li key={d.title}>
+                <p className="text-[17px] font-bold text-fg">{d.title}</p>
+                <p className="mt-2 max-w-[52ch] text-[15.5px] leading-relaxed text-muted">{d.body}</p>
               </li>
             ))}
           </ul>

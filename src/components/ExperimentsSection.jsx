@@ -3,6 +3,7 @@ import { experiments } from "@/data/site";
 import { WebShooterGame } from "@/components/WebShooterGame";
 import { ComicReveal } from "@/components/ui/ComicReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SpideyEmblem } from "@/components/ui/SpideyEmblem";
 import { onSystem, EV } from "@/lib/system-bus";
 
 export const ExperimentsSection = () => {
@@ -12,58 +13,53 @@ export const ExperimentsSection = () => {
   useEffect(() => onSystem(EV.WEBSHOOTER_START, () => setGameOpen(true)), []);
 
   return (
-    <section id="experiments" className="scroll-mt-24">
-      <SectionHeading
-        ordinal="07"
-        kicker="Lab notes"
-        title="Currently exploring"
-        sub="What I’m actively learning and building toward."
-      />
-      <ComicReveal>
-        <div className="grid gap-px border border-line bg-line md:grid-cols-2">
+    <section id="experiments" className="band">
+      <div className="wrap">
+        <SectionHeading
+          kicker="Lab notes"
+          title="Exploring"
+          sub="What I’m actively learning and building toward."
+        />
+        <ComicReveal className="grid gap-x-8 gap-y-9 sm:grid-cols-2 xl:grid-cols-4">
           {experiments.map((exp) => (
-            <article key={exp.id} className="bg-bg p-5 text-left sm:p-6">
-              <div className="mb-3 flex items-center justify-between gap-3 font-mono text-[10px] tracking-[0.16em]">
-                <span className="text-dim">{exp.id}</span>
-                <span className="inline-flex items-center gap-1.5 text-muted">
-                  <span className="h-1.5 w-1.5 rounded-full bg-spidey-red" />
-                  {exp.status}
-                </span>
-              </div>
-              <h3 className="text-base font-semibold tracking-tight text-fg">
-                {exp.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                {exp.note}
-              </p>
+            <article key={exp.id} className="border-t-2 border-ink pt-5">
+              <h3 className="text-[1.35rem] font-bold">{exp.title}</h3>
+              <p className="mt-2 text-[16px] leading-relaxed text-muted">{exp.note}</p>
             </article>
           ))}
-        </div>
+        </ComicReveal>
 
-        <div className="mt-6">
+        <div className="mt-14 lg:mt-20">
           {gameOpen ? (
-            <WebShooterGame autoStart />
+            <div className="theme-ink panel">
+              <WebShooterGame autoStart />
+            </div>
           ) : (
             <button
               type="button"
               onClick={() => setGameOpen(true)}
-              className="group flex w-full items-center justify-between gap-4 border border-dashed border-line-strong px-5 py-4 text-left transition-colors hover:border-spidey-red"
+              className="card halftone group flex w-full flex-wrap items-center justify-between gap-6 !bg-pop-red p-6 text-left sm:p-10"
             >
-              <span>
-                <span className="block font-mono text-[10px] tracking-[0.16em] text-dim">
-                  SIDE PROJECT · CANVAS GAME
-                </span>
-                <span className="mt-1 block text-sm text-fg">
-                  web_shooter.exe — squash bugs before they reach production
+              <span className="flex min-w-0 items-center gap-6 sm:gap-9">
+                <SpideyEmblem
+                  size={84}
+                  fill="var(--ink)"
+                  className="hidden shrink-0 transition-transform duration-500 group-hover:-rotate-12 sm:block"
+                />
+                <span className="min-w-0">
+                  <span className="block font-display text-4xl uppercase leading-none sm:text-6xl">
+                    Web shooter
+                  </span>
+                  <span className="mt-3 block text-[17px] leading-snug">
+                    A canvas game I made. Squash bugs before they reach production.
+                  </span>
                 </span>
               </span>
-              <span className="font-mono text-[11px] tracking-[0.14em] text-muted transition-colors group-hover:text-spidey-red">
-                PLAY →
-              </span>
+              <span className="btn-system btn-system-ink">Play</span>
             </button>
           )}
         </div>
-      </ComicReveal>
+      </div>
     </section>
   );
 };

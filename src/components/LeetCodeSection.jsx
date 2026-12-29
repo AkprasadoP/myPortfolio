@@ -2,10 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { leetcode } from "@/data/site";
 import { readCachedJudge, refreshJudgeData } from "@/lib/leetcode-live";
-import { ComicReveal } from "@/components/ui/ComicReveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import "./LeetCodeSection.css";
-
 
 const format = (value, decimals) =>
   value.toLocaleString("en-US", {
@@ -41,179 +39,37 @@ const StatCount = ({ to, decimals = 0, started, suffix = "" }) => {
   );
 };
 
-const DifficultyBars = ({ difficulty, started }) => {
-  const maxTotal = Math.max(...difficulty.map((d) => d.total));
-  return (
-    <div className="judge-bars space-y-3">
-      {difficulty.map(({ level, solved, total, color }) => {
-        const pct = maxTotal > 0 ? (solved / total) * 100 : 0;
-        const width = maxTotal > 0 ? (total / maxTotal) * 100 : 0;
-        return (
-          <div key={level} className="judge-bar">
-            <div className="judge-bar__row">
-              <span className="judge-bar__label">{level}</span>
-              <span className="judge-bar__count">
-                {solved}
-                <em>/{total}</em>
-              </span>
-            </div>
-            <div className="judge-bar__track">
-              <motion.div
-                className="judge-bar__fill"
-                style={{
-                  width: `${width}%`,
-                  background: color,
-                  boxShadow: `0 0 10px ${color}66`,
-                }}
-                initial={{ scaleX: 0 }}
-                animate={started ? { scaleX: 1 } : {}}
-                transition={{ duration: 1, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <span className="judge-bar__inner" style={{ background: color }} />
-              </motion.div>
-            </div>
-            <div
-              className="judge-bar__pct"
-              style={{ width: `${pct}%`, background: color }}
-            />
-          </div>
-        );
-      })}
-    </div>
-  );
-};
+const LEVEL_NAMES = { EASY: "Easy", MED: "Medium", HARD: "Hard" };
 
-const SkillTiers = ({ skills }) => {
-  const [flip, setFlip] = useState(0);
-  return (
-    <div className="judge-tiers space-y-4">
-      {skills.map(({ tier, entries }) => (
-        <div key={tier} className="judge-tier">
-          <h4 className="judge-tier__title">{tier}</h4>
-          <div className="judge-tier__chips">
-            {entries.map(({ name, count }) => {
-              const lit = flip > 0 && (name.length + count) % 3 === 0;
-              return (
-                <button
-                  key={name}
-                  type="button"
-                  onClick={() => setFlip((f) => f + 1)}
-                  className={lit ? "judge-chip judge-chip--lit" : "judge-chip"}
-                  title="powers-up the chip"
-                  aria-label={`${name} power-up`}
-                >
-                  <span className="judge-chip__name">{name}</span>
-                  <span className="judge-chip__count">x{count}</span>
-                </button>
-              );
-            })}
-          </div>
+/** Bar length is solved ÷ total, and nothing else. */
+const DifficultyBars = ({ difficulty, started }) => (
+  <ul className="space-y-6">
+    {difficulty.map(({ level, solved, total }, i) => (
+      <li key={level}>
+        <p className="flex items-baseline justify-between gap-4">
+          <span className="text-[17px] font-bold">{LEVEL_NAMES[level] ?? level}</span>
+          <span className="font-mono text-[14px]">
+            <b className="text-[17px]">{solved}</b> of {total.toLocaleString("en-US")}
+          </span>
+        </p>
+        <div className="judge-track" aria-hidden="true">
+          <motion.div
+            className="judge-fill"
+            style={{ width: `${total > 0 ? (solved / total) * 100 : 0}%` }}
+            initial={{ scaleX: 0 }}
+            animate={started ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease: [0.22, 1, 0.36, 1] }}
+          />
         </div>
-      ))}
-    </div>
-  );
-};
+      </li>
+    ))}
+  </ul>
+);
 
-const ContestGauge = ({ contest, started }) => {
-  const { rating, globalRank } = contest;
-  const frac = Math.min(
-    1,
-    Math.max(0, (rating - contest.gauge.min) / (contest.gauge.max - contest.gauge.min))
-  );
-  const needleRotate = -90 + frac * 180;
-
-  return (
-    <div className="judge-gauge">
-      <div className="judge-gauge__viz">
-        <svg viewBox="0 0 200 104" className="judge-gauge__arc" aria-hidden="true">
-          <path
-            d="M 20 100 A 80 80 0 0 1 180 100"
-            fill="none"
-            stroke="#2a2a2e"
-            strokeWidth="10"
-            strokeLinecap="round"
-          />
-          <motion.path
-            d="M 20 100 A 80 80 0 0 1 180 100"
-            fill="none"
-            stroke="url(#judge-gauge-grad)"
-            strokeWidth="10"
-            strokeLinecap="round"
-            strokeDasharray={2 * Math.PI * 80 * (frac * 0.5)}
-            initial={{ opacity: 0 }}
-            animate={started ? { opacity: 1 } : {}}
-            transition={{ duration: 1.4, delay: 0.3 }}
-          />
-          <defs>
-            <linearGradient id="judge-gauge-grad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#2a3f7a" />
-              <stop offset="60%" stopColor="#8a2a45" />
-              <stop offset="100%" stopColor="#d42a33" />
-            </linearGradient>
-          </defs>
-          {[1350, 1500, 1700, 1850, 2000].map((mark) => {
-            const f = Math.min(
-              1,
-              Math.max(0, (mark - contest.gauge.min) / (contest.gauge.max - contest.gauge.min))
-            );
-            const ang = ((-180 + f * 180) * Math.PI) / 180;
-            return (
-              <line
-                key={mark}
-                x1={100 + 66 * Math.cos(ang)}
-                y1={100 + 66 * Math.sin(ang)}
-                x2={100 + 74 * Math.cos(ang)}
-                y2={100 + 74 * Math.sin(ang)}
-                stroke="#3a3a40"
-                strokeWidth="2"
-              />
-            );
-          })}
-        </svg>
-        <motion.div
-          className="judge-gauge__needle"
-          initial={{ rotate: -90 }}
-          animate={started ? { rotate: needleRotate } : {}}
-          transition={{ type: "spring", stiffness: 45, damping: 8, delay: 0.35 }}
-        />
-        <div className="judge-gauge__cap" />
-      </div>
-      <p className="judge-gauge__rating">
-        <StatCount to={rating} started={started} />
-      </p>
-      <p className="judge-gauge__stats">
-        TOP {contest.topPct} · {globalRank} · {contest.attended} CONTESTS
-      </p>
-    </div>
-  );
-};
-
-const Ticker = ({ data }) => {
-  const line = [
-    `${data.solved} SOLVED`,
-    `${data.acceptance.toFixed(2)}% ACCEPTANCE`,
-    `TOP ${data.contest.topPct}`,
-    `RATING ${data.contest.rating}`,
-    `${data.submissions} LIFETIME SUBMISSIONS`,
-    `${data.pastYearSubmissions} THIS YEAR`,
-    `${data.activeDays} ACTIVE DAYS`,
-    data.mostRecentBadge.toUpperCase(),
-  ].join("   ·   ");
-
-  return (
-    <div className="judge-ticker" aria-hidden="true">
-      <div className="judge-ticker__track">
-        <span>{line}</span>
-        <span>{line}</span>
-      </div>
-    </div>
-  );
-};
-
-const FEED_META = {
-  live: { label: "LIVE FEED", tone: "judge-feed--live" },
-  cached: { label: "CACHED FEED", tone: "judge-feed--cached" },
-  snapshot: { label: "BUNDLED SNAPSHOT", tone: "judge-feed--snapshot" },
+const FEED_LABEL = {
+  live: "Live from LeetCode",
+  cached: "From LeetCode, cached today",
+  snapshot: "Saved snapshot, LeetCode unreachable",
 };
 
 export const LeetCodeSection = () => {
@@ -242,139 +98,90 @@ export const LeetCodeSection = () => {
     };
   }, []);
 
-  const feed = FEED_META[source] ?? FEED_META.snapshot;
+  const facts = [
+    {
+      label: "Contest rating",
+      value: <StatCount to={data.contest.rating} started={inView} />,
+      note: `Top ${data.contest.topPct} globally, ${data.contest.attended} contests`,
+    },
+    {
+      label: "Acceptance",
+      value: <StatCount to={data.acceptance} decimals={1} started={inView} suffix="%" />,
+      note: `Across ${data.submissions} submissions`,
+    },
+    {
+      label: "Active days",
+      value: <StatCount to={data.activeDays} started={inView} />,
+      note: `${data.pastYearSubmissions} submissions this year`,
+    },
+  ];
+
+  const topics = data.skills.flatMap((tier) => tier.entries).sort((a, b) => b.count - a.count);
 
   return (
-    <section id="judge" ref={sectionRef} className="scroll-mt-24">
-      <SectionHeading ordinal="06" kicker="Judge file" title="Problem solving" sub="Live from LeetCode — the automated judge keeps score." />
-      <ComicReveal className="judge-panel">
-        <div className="judge-header">
-          <span className="judge-header__led" />
-          <span>judge_terminal.exe</span>
-          <span className="judge-header__sub">
-            akprasad14 · rank {data.rank}
-            <span className={`judge-feed ${feed.tone}`}>● {feed.label}</span>
-          </span>
+    <section id="judge" ref={sectionRef} className="band band--blue">
+      <div className="wrap">
+        <SectionHeading
+          kicker="Training log"
+          title="Problem solving"
+          sub="Straight from LeetCode. The automated judge keeps score."
+        />
+
+        <div className="grid items-end gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
+          <p>
+            <span className="judge-total">
+              <StatCount to={data.solved} started={inView} />
+            </span>
+            <span className="mt-4 block text-2xl font-semibold tracking-tight">
+              problems solved, nearly all in C++
+            </span>
+          </p>
+          <DifficultyBars difficulty={data.difficulty} started={inView} />
         </div>
 
-        <Ticker data={data} />
+        <dl className="mt-14 grid border-2 border-ink bg-panel sm:grid-cols-3 lg:mt-20">
+          {facts.map((fact) => (
+            <div key={fact.label} className="judge-fact">
+              <dt className="text-[16px] font-bold">{fact.label}</dt>
+              <dd>
+                <span className="judge-fact__value">{fact.value}</span>
+                <span className="mt-3 block text-[15px] text-muted">{fact.note}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
 
-        <div className="p-5 sm:p-7">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-            <p className="max-w-md font-mono text-xs leading-relaxed text-dim">
-              Stats pulled live from{" "}
-              <a
-                href={data.profileUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-fg underline decoration-line-strong underline-offset-4 hover:text-spidey-red"
-              >
-                leetcode.com/u/{data.handle}
-              </a>
-              .
-            </p>
+        <div className="mt-10 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-20">
+          <div>
+            <h3 className="text-[17px] font-bold">Most practised</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {topics.map(({ name, count }) => (
+                <li key={name} className="pill">
+                  {name} <b>{count}</b>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          {/* headline counters */}
-          <div className="judge-counts">
-            <div className="judge-count">
-              <span className="judge-count__label">PROBLEMS SOLVED</span>
-              <span className="judge-count__value">
-                <StatCount to={data.solved} started={inView} />
-              </span>
-              <span className="judge-count__note">
-                C++ {data.languages[0].count} · Py 1 · SQL 1
-              </span>
-            </div>
-            <div className="judge-count">
-              <span className="judge-count__label">ACCEPTANCE</span>
-              <span className="judge-count__value">
-                <StatCount to={data.acceptance} decimals={2} started={inView} suffix="%" />
-              </span>
-              <span className="judge-count__note">of {data.submissions} lifetime shots</span>
-            </div>
-            <div className="judge-count">
-              <span className="judge-count__label">CONTEST RATING</span>
-              <span className="judge-count__value">
-                <StatCount to={data.contest.rating} started={inView} />
-              </span>
-              <span className="judge-count__note">top {data.contest.topPct} globally</span>
-            </div>
-            <div className="judge-count">
-              <span className="judge-count__label">ACTIVE DAYS</span>
-              <span className="judge-count__value">
-                <StatCount to={data.activeDays} started={inView} />
-              </span>
-              <span className="judge-count__note">max streak {data.maxStreak}d</span>
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            {/* left column — difficulty + languages */}
-            <div>
-              <h4 className="judge-subhead">DIFFICULTY BREAKDOWN</h4>
-              <DifficultyBars difficulty={data.difficulty} started={inView} />
-
-              <div className="mt-6">
-                <h4 className="judge-subhead">SUBMISSION LANGUAGE</h4>
-                <div className="flex flex-wrap gap-2">
-                  {data.languages.map(({ name, count }) => (
-                    <span key={name} className="judge-lang">
-                      {name} <b>{count}</b>
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-6">
-                <h4 className="judge-subhead">BEATS</h4>
-                <div className="grid grid-cols-3 gap-2">
-                  {data.beats.map(({ value, label }) => (
-                    <div key={label} className="judge-beat">
-                      <span
-                        className={
-                          value >= 94
-                            ? "judge-beat__value judge-beat__value--hi"
-                            : "judge-beat__value"
-                        }
-                      >
-                        {value}%
-                      </span>
-                      <span className="judge-beat__label">{label}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* right column — skills + contest gauge */}
-            <div>
-              <h4 className="judge-subhead">SKILL MATRIX</h4>
-              <SkillTiers skills={data.skills} />
-
-              <div className="mt-6">
-                <h4 className="judge-subhead">CONTEST TELEMETRY</h4>
-                <ContestGauge contest={data.contest} started={inView} />
-              </div>
-            </div>
-          </div>
-
-          {/* badges + streak */}
-          <div className="mt-8">
-            <div>
-              <h4 className="judge-subhead">BADGES</h4>
-              <div className="flex flex-wrap gap-2">
-                {data.badges.map((badge) => (
-                  <span key={badge} className="judge-badge">
-                    {badge}
-                  </span>
-                ))}
-                <span className="judge-badge judge-badge--hot">★ MOST RECENT</span>
-              </div>
-            </div>
+          <div>
+            <h3 className="text-[17px] font-bold">Badges</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {data.badges.map((badge) => (
+                <li key={badge} className="pill bg-pop-yellow">
+                  {badge.replace(" Badge", "")}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
-      </ComicReveal>
+
+        <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[14px]">
+          <a href={data.profileUrl} target="_blank" rel="noreferrer" className="text-link font-bold">
+            leetcode.com/u/{data.handle}
+          </a>
+          <span>Rank {data.rank}</span>
+          <span>{FEED_LABEL[source] ?? FEED_LABEL.snapshot}</span>
+        </p>
+      </div>
     </section>
   );
 };

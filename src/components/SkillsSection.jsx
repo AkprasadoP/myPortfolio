@@ -1,45 +1,38 @@
 import { stack } from "@/data/site";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ComicReveal } from "@/components/ui/ComicReveal";
 
 const groups = [
-  { key: "languages", label: "LANGUAGES", items: stack.languages },
-  { key: "frontend", label: "FRONTEND", items: stack.frontend },
-  { key: "backend", label: "BACKEND", items: stack.backend },
-  { key: "data", label: "DATA", items: stack.data },
-  { key: "infra", label: "INFRA", items: stack.infra },
+  { key: "languages", label: "Languages", items: stack.languages, color: "var(--pop-yellow)" },
+  { key: "backend", label: "Backend", items: stack.backend, color: "var(--pop-red)" },
+  { key: "data", label: "Data", items: stack.data, color: "var(--pop-blue)" },
+  { key: "infra", label: "Infra", items: stack.infra, color: "var(--pop-yellow)" },
+  { key: "frontend", label: "Frontend", items: stack.frontend, color: "var(--pop-red)" },
 ];
 
 export const SkillsSection = () => {
   return (
-    <section id="stack" className="scroll-mt-24">
-      <SectionHeading ordinal="05" kicker="Gadgets" title="Stack" sub="What I reach for when building. No skill meters." />
-      <ComicReveal className="panel accent-blue">
-
-        <div className="py-2">
-          <div>
-            {groups.map((group, index) => (
-              <div
-                key={group.key}
-                className={
-                  index === 0 ? "" : "border-t border-line"
-                }
-              >
-                <div className="grid gap-2 px-5 py-4 sm:grid-cols-[140px_1fr] sm:items-baseline sm:px-7">
-                  <p className="font-mono text-[10.5px] tracking-[0.16em] text-dim">
-                    {group.label}
-                  </p>
-                  <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-fg">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
+    <section id="stack" className="band">
+      <div className="wrap">
+        <SectionHeading
+          kicker="Gadgets"
+          title="Stack"
+          sub="What I reach for when building. No skill meters."
+        />
+        <div>
+          {groups.map((group) => (
+            <div key={group.key} className="stack-row" style={{ "--row-color": group.color }}>
+              <h3 className="stack-row__name">{group.label}</h3>
+              <ul className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <li key={item} className="pill">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-      </ComicReveal>
+      </div>
     </section>
   );
 };

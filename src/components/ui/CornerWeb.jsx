@@ -1,7 +1,6 @@
 /**
  * Static corner web — spokes radiating from the top-right corner with
- * sagging silk rings between them. Hairline, low-contrast, never animated:
- * it should read as architecture, not as a mascot.
+ * sagging silk rings between them. Line art only, never animated.
  */
 const W = 1000;
 const H = 760;
@@ -46,15 +45,15 @@ const buildWeb = () => {
 
 const WEB = buildWeb();
 
-const WebSvg = ({ className }) => (
+export const CornerWeb = ({ className }) => (
   <svg
     className={className}
     viewBox={`0 0 ${W} ${H}`}
     fill="none"
     stroke="currentColor"
-    strokeWidth="1"
-    vectorEffect="non-scaling-stroke"
+    strokeWidth="1.6"
     preserveAspectRatio="xMaxYMin meet"
+    aria-hidden="true"
   >
     {WEB.spokes.map((s, i) => (
       <line key={`s${i}`} x1={WEB.cx} y1={WEB.cy} x2={s.x} y2={s.y} />
@@ -63,11 +62,4 @@ const WebSvg = ({ className }) => (
       <path key={`r${i}`} d={d} />
     ))}
   </svg>
-);
-
-export const WebNoir = () => (
-  <div className="web-noir" aria-hidden="true">
-    <WebSvg />
-    <WebSvg className="web-noir__low" />
-  </div>
 );

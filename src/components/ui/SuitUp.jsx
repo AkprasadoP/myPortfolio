@@ -47,7 +47,7 @@ export const SuitUp = () => {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4 }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-bg"
+          className="fixed inset-0 z-[100] flex items-center justify-center theme-ink"
         >
           <div className="flex flex-col items-center gap-6 px-6">
             {/* spider emblem — simple line spider */}
@@ -57,15 +57,15 @@ export const SuitUp = () => {
               viewBox="0 0 96 96"
               fill="none"
               aria-hidden="true"
-              className="drop-shadow-[0_0_14px_rgba(230,36,41,0.55)]"
+              className=""
             >
-              <circle cx="48" cy="48" r="34" stroke="#e62429" strokeWidth="2" />
-              <circle cx="48" cy="48" r="22" stroke="#e62429" strokeWidth="1.4" opacity="0.6" />
-              <g stroke="#e62429" strokeWidth="2" strokeLinecap="round">
+              <circle cx="48" cy="48" r="34" stroke="#ff4b3e" strokeWidth="2" />
+              <circle cx="48" cy="48" r="22" stroke="#ff4b3e" strokeWidth="1.4" opacity="0.6" />
+              <g stroke="#ff4b3e" strokeWidth="2" strokeLinecap="round">
                 <path d="M48 20v56M20 48h56" />
                 <path d="M30 30l36 36M66 30L30 66" />
               </g>
-              <g fill="#e62429">
+              <g fill="#ff4b3e">
                 <circle cx="44" cy="44" r="2" />
                 <circle cx="52" cy="44" r="2" />
                 <circle cx="44" cy="52" r="2" />
@@ -73,8 +73,8 @@ export const SuitUp = () => {
               </g>
             </svg>
 
-            <div className="font-mono text-xs tracking-[0.18em] text-spidey-red">
-              SUITING UP
+            <div className="font-display text-4xl uppercase text-spidey-red">
+              Suiting up
             </div>
 
             <div className="w-56">
@@ -83,11 +83,11 @@ export const SuitUp = () => {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25 }}
-                className="h-4 text-center font-mono text-[10px] text-muted"
+                className="h-5 text-center font-mono text-[13px] text-muted"
               >
                 {STEPS[Math.min(step, STEPS.length - 1)]}
               </motion.div>
-              <div className="mt-2 h-1 w-full overflow-hidden border border-line">
+              <div className="mt-3 h-2 w-full overflow-hidden rounded-full border border-line">
                 <motion.div
                   key={`bar-${step}`}
                   initial={{ width: "0%" }}

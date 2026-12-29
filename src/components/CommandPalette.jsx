@@ -12,6 +12,7 @@ const GOTO_NICE = {
   stack: "stack",
   projects: "work",
   oss: "open source",
+  "work-with-me": "work with me",
   experiments: "lab",
   judge: "leetcode",
   contact: "contact",
@@ -192,7 +193,7 @@ export const CommandPalette = () => {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center bg-black/70 px-3 pt-[12vh] sm:pt-[16vh]"
+      className="fixed inset-0 z-[100] flex items-start justify-center bg-ink/60 px-3 pt-[12vh] sm:pt-[16vh]"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) setOpen(false);
       }}
@@ -200,20 +201,21 @@ export const CommandPalette = () => {
       aria-modal="true"
       aria-label="Command palette"
     >
-      <div className="w-full max-w-lg border border-line-strong bg-panel shadow-2xl shadow-black/60">
-        <div className="flex items-center justify-between border-b border-line bg-inset px-3 py-2 font-mono text-[10px] tracking-[0.14em] text-dim">
-          <span className="text-spidey-red">COMMAND.EXE</span>
-          <span>ESC close · ↑↓ · enter</span>
+      <div className="theme-ink w-full max-w-xl overflow-hidden rounded-[20px] border-2 border-ink !bg-panel">
+        <div className="flex items-center justify-between border-b border-line bg-inset px-5 py-3 font-mono text-[12px] text-dim">
+          <span className="font-bold text-bugle">Jump anywhere</span>
+          <span>↑↓ to move, enter to run, esc to close</span>
         </div>
 
-        <div className="border-b border-line px-3 py-2">
+        <div className="border-b border-line px-5 py-4">
           <input
             ref={inputRef}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKey}
-            placeholder="type a command… goto work · download resume · play game"
-            className="w-full border-0 bg-transparent font-mono text-sm text-cream outline-none placeholder:text-dim"
+            placeholder="Try: goto work, download resume, play game"
+            aria-label="Command"
+            className="w-full border-0 bg-transparent font-mono text-base text-cream outline-none placeholder:text-dim"
             autoComplete="off"
             spellCheck={false}
           />
@@ -221,7 +223,7 @@ export const CommandPalette = () => {
 
         <ul className="max-h-[46vh] overflow-y-auto py-1">
           {results.length === 0 && (
-            <li className="px-3 py-4 font-mono text-xs text-dim">
+            <li className="px-5 py-4 font-mono text-sm text-dim">
               no matching commands
             </li>
           )}
@@ -234,16 +236,16 @@ export const CommandPalette = () => {
                   onMouseEnter={() => setSelected(idx)}
                   onClick={() => runSelected(cmd)}
                   className={[
-                    "flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left font-mono text-xs",
+                    "flex w-full items-center justify-between gap-3 px-5 py-2.5 text-left font-mono text-sm",
                     active
-                      ? "bg-inset text-cream"
+                      ? "bg-pop-yellow text-ink"
                       : "text-muted hover:bg-inset/60 hover:text-fg",
                   ].join(" ")}
                 >
                   <span>
-                    <span className="text-spidey-red">&gt;</span> {cmd.label}
+                    {cmd.label}
                   </span>
-                  <span className="truncate text-[10px] text-dim">
+                  <span className={active ? "truncate text-[12px]" : "truncate text-[12px] text-dim"}>
                     {cmd.hint}
                   </span>
                 </button>
@@ -252,8 +254,8 @@ export const CommandPalette = () => {
           })}
         </ul>
 
-        <div className="border-t border-line px-3 py-2 font-mono text-[10px] tracking-[0.1em] text-dim">
-          {results.length} matches · friendly neighborhood CLI
+        <div className="border-t border-line px-5 py-3 font-mono text-[12px] text-dim">
+          {results.length} matches from your friendly neighborhood CLI
         </div>
       </div>
     </div>

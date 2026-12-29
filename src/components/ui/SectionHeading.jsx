@@ -1,17 +1,16 @@
 /**
- * Section heading — red mono ordinal, a quiet in-universe kicker
- * ("case files", "patrol log"), then the plain-English title in
- * condensed poster type. The title must make sense to a recruiter;
- * the kicker is where the theme lives.
+ * Section heading — the in-universe kicker ("case files", "patrol log")
+ * sits in a comic caption box, then the plain-English title in poster type.
+ * The title must make sense to a recruiter; the kicker is where the theme
+ * lives.
  */
-export const SectionHeading = ({ ordinal, kicker, title, sub }) => {
+export const SectionHeading = ({ kicker, title, sub }) => {
   return (
-    <div className="specimen-head">
-      <p className="specimen-head__ordinal">{ordinal}</p>
-      <div>
-        {kicker && <p className="specimen-head__kicker">{kicker}</p>}
-        <h2 className="specimen-head__title">{title}</h2>
-        {sub && <p className="specimen-head__sub">{sub}</p>}
+    <div className="section-head">
+      {kicker && <p className="caption-box">{kicker}</p>}
+      <div className="section-head__row">
+        <h2 className="section-head__title">{title}</h2>
+        {sub && <p className="section-head__sub">{sub}</p>}
       </div>
     </div>
   );

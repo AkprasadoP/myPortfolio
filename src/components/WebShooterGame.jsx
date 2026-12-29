@@ -8,13 +8,13 @@ const BOSS_AFTER = 15;
 const BOSS_HP = 5;
 const BOSS_BONUS = 10;
 const LEADER_KEY = "web-shooter-leaderboard";
-const RANK_COLORS = ["#ffd400", "#c8c8d0", "#cd7f32", "#8a8a8e", "#8a8a8e"];
+const RANK_COLORS = ["#ffd23f", "#c8c8d0", "#cd7f32", "#8a8a8e", "#8a8a8e"];
 const RANK_LABELS = ["1ST", "2ND", "3RD", "4TH", "5TH"];
 const BUG_TYPES = [
-  { label: "ERR", color: "#E62429" },
-  { label: "BUG", color: "#1F75FE" },
-  { label: "NaN", color: "#E62429" },
-  { label: "404", color: "#1F75FE" },
+  { label: "ERR", color: "#FF4B3E" },
+  { label: "BUG", color: "#93B2FF" },
+  { label: "NaN", color: "#FF4B3E" },
+  { label: "404", color: "#93B2FF" },
   { label: "NIL", color: "#8A8A8E" },
 ];
 
@@ -221,7 +221,7 @@ export const WebShooterGame = ({ autoStart = false }) => {
       const s = stateRef.current;
 
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "#0e0e10";
+      ctx.fillStyle = "#101016";
       ctx.fillRect(0, 0, w, h);
 
       // faint grid
@@ -385,7 +385,7 @@ export const WebShooterGame = ({ autoStart = false }) => {
         const b = s.boss;
         const cracked = b.maxHp - b.hp;
         ctx.beginPath();
-        ctx.fillStyle = b.flash > 0 ? "#ffb0b0" : "#E62429";
+        ctx.fillStyle = b.flash > 0 ? "#ffb0b0" : "#FF4B3E";
         ctx.strokeStyle = "#F2F2F0";
         ctx.lineWidth = 2.5;
         ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
@@ -509,17 +509,17 @@ export const WebShooterGame = ({ autoStart = false }) => {
   }, []);
 
   return (
-    <div className="border border-line bg-inset">
-      <div className="panel-header" style={{ "--panel-accent": "#E62429" }}>
+    <div className="bg-inset">
+      <div className="panel-header" style={{ "--panel-accent": "#FF4B3E" }}>
         <span>web_shooter.exe</span>
         <span>gadget / field demo</span>
       </div>
 
       <div className="space-y-3 p-3 sm:p-4">
-        <p className="font-mono text-[10px] tracking-[0.1em] text-dim">
+        <p className="font-mono text-[12px] tracking-[0.02em] text-dim">
           [ city-wide bug infestation — your only weapon is the web-shooter ]
         </p>
-        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] tracking-[0.08em] text-muted">
+        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[13px] tracking-[0.02em] text-muted">
           <span>
             SCORE <span className="text-spidey-red">{score}</span>
           </span>
@@ -550,7 +550,7 @@ export const WebShooterGame = ({ autoStart = false }) => {
 
           {incidentMsg && running && (
             <div className="pointer-events-none absolute inset-x-0 top-3 z-10 flex justify-center">
-              <span className="border border-crt-dim bg-[#1e2a1c] px-3 py-1 font-mono text-[11px] tracking-[0.16em] text-crt">
+              <span className="border border-crt-dim bg-[#1e2a1c] px-3 py-1 font-mono text-[13px] tracking-[0.02em] text-crt">
                 {incidentMsg}
               </span>
             </div>
@@ -575,7 +575,7 @@ export const WebShooterGame = ({ autoStart = false }) => {
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-bg/85 p-4 text-center">
               {bossDefeated ? (
                 <>
-                  <p className="font-mono text-xs tracking-[0.14em] text-crt">
+                  <p className="font-mono text-xs tracking-[0.02em] text-crt">
                     INCIDENT RESOLVED
                   </p>
                   <p className="font-mono text-xs leading-relaxed text-cream">
@@ -588,7 +588,7 @@ export const WebShooterGame = ({ autoStart = false }) => {
                 </p>
               )}
               {isRecord && (
-                <p className="font-mono text-xs tracking-[0.14em] text-bugle">
+                <p className="font-mono text-xs tracking-[0.02em] text-bugle">
                   new high score
                 </p>
               )}
@@ -603,13 +603,13 @@ export const WebShooterGame = ({ autoStart = false }) => {
           )}
         </div>
 
-        <p className="font-mono text-[10px] text-dim">
+        <p className="font-mono text-[12px] text-dim">
           tip: aim with cursor / finger · click / tap to fire
         </p>
 
         {leaderboard.length > 0 && (
           <div className="border border-line bg-bg">
-            <div className="flex items-center justify-between border-b border-line px-3 py-2 font-mono text-[10px] tracking-[0.14em] text-spidey-red">
+            <div className="flex items-center justify-between border-b border-line px-3 py-2 font-mono text-[12px] tracking-[0.02em] text-spidey-red">
               <span>HALL OF HEROES / TOP PATROLS</span>
               <span className="text-dim">persisted locally</span>
             </div>
@@ -617,10 +617,10 @@ export const WebShooterGame = ({ autoStart = false }) => {
               {leaderboard.map((entry, idx) => (
                 <li
                   key={`${entry.at}-${idx}`}
-                  className="flex items-center gap-3 px-3 py-1.5 font-mono text-[11px]"
+                  className="flex items-center gap-3 px-3 py-1.5 font-mono text-[13px]"
                 >
                   <span
-                    className="w-10 shrink-0 tracking-[0.1em]"
+                    className="w-10 shrink-0 tracking-[0.02em]"
                     style={{ color: RANK_COLORS[idx] }}
                   >
                     {RANK_LABELS[idx]}

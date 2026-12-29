@@ -1,101 +1,90 @@
 import { motion } from "framer-motion";
-import { site, leetcode, projects } from "@/data/site";
+import { site } from "@/data/site";
 import { scrollToSection as scrollTo } from "@/lib/scroll";
+import { RoundStamp } from "@/components/ui/RoundStamp";
 
-const rise = (delay) => ({
-  initial: { opacity: 0, y: 10 },
+const EASE = [0.22, 1, 0.36, 1];
+
+const fade = (delay) => ({
+  initial: { opacity: 0, y: 12 },
   animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] },
+  transition: { duration: 0.6, delay, ease: EASE },
 });
+
+/** One line of the name, sliding up from behind its own baseline. */
+const NameLine = ({ children, delay, className = "" }) => (
+  <span className={`hero__line ${className}`}>
+    <motion.span
+      initial={{ y: "102%" }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.85, delay, ease: EASE }}
+    >
+      {children}
+    </motion.span>
+  </span>
+);
 
 export const HeroSection = () => {
   const [first, ...rest] = site.name.split(" ");
 
   return (
-    <section id="home" className="relative scroll-mt-24">
-      <motion.div {...rise(0)} className="hero-dateline mb-8 sm:mb-10">
-        <span className="text-spidey-red">● {site.location}</span>
-        <span>{site.currentRole}</span>
-        <span className="hidden sm:inline">B.Tech CSE · IIIT Jabalpur ’26</span>
-        <span className="text-fg">Open to full-time SDE roles</span>
-      </motion.div>
+    <section id="home" className="hero wrap">
+      <div className="hero__stage">
+        <motion.p {...fade(0.1)} className="hero__meta">
+          <span>{site.currentRole}</span>
+          <span>{site.college}</span>
+          <span>{site.location}</span>
+        </motion.p>
 
-      <div className="grid items-end gap-10 lg:grid-cols-[1fr_280px] lg:gap-14">
-        <div>
-          <motion.h1 {...rise(0.08)} className="hero-name">
-            {first}
-            <span className="hero-name__last">{rest.join(" ")}</span>
-          </motion.h1>
+        <h1 className="hero__name" aria-label={site.name}>
+          <NameLine delay={0.1}>{first}</NameLine>
+          <NameLine delay={0.2} className="hero__line--last">
+            {rest.join(" ")}
+          </NameLine>
+        </h1>
 
-          <motion.p {...rise(0.16)} className="hero-role mt-6">
-            Software engineer — <strong>{site.focus}</strong>
-          </motion.p>
-
-          <motion.p {...rise(0.22)} className="hero-tagline mt-5">
-            I build backend systems and AI tooling, then go looking for how
-            they break — <em>before anyone else notices.</em>
-          </motion.p>
-
-          <motion.div {...rise(0.28)} className="mt-8 flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              onClick={() => scrollTo("projects")}
-              className="btn-system btn-system-primary"
-            >
-              View work →
-            </button>
-            <a href={site.resumeUrl} download className="btn-system">
-              Résumé
-            </a>
-            <button
-              type="button"
-              onClick={() => scrollTo("contact")}
-              className="btn-system"
-            >
-              Get in touch
-            </button>
-          </motion.div>
+        <div className="hero__art">
+          <motion.figure
+            className="hero__portrait"
+            initial={{ clipPath: "inset(100% 0% 0% 0% round 20px)" }}
+            animate={{ clipPath: "inset(0% 0% 0% 0% round 20px)" }}
+            transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
+          >
+            <img src={site.portraitImage} alt={`Portrait of ${site.name}`} width="864" height="1376" />
+            <figcaption className="hero__tag">
+              <span>SDE-1</span>
+              <span className="inline-flex items-center gap-2">
+                <span className="h-2 w-2 rounded-full bg-crt" aria-hidden="true" />
+                Classplus
+              </span>
+            </figcaption>
+          </motion.figure>
+          <RoundStamp className="hero__stamp" text={site.stamp} />
         </div>
 
-        <motion.figure
-          {...rise(0.2)}
-          className="hero-portrait reg-marks mx-auto w-full max-w-[260px] lg:max-w-none"
-        >
-          <div className="hero-portrait__img">
-            <img src={site.profileImage} alt={site.name} />
-          </div>
-          <figcaption className="hero-portrait__caption">
-            <span>Subject · A. Prasad</span>
-            <span className="text-spidey-red">Active</span>
-          </figcaption>
-        </motion.figure>
+        <motion.p {...fade(0.5)} className="hero__blurb">
+          <strong>
+            {site.headline[0]} <span className="inline-block">{site.headline[1]}</span>
+          </strong>
+          {site.pitch}
+        </motion.p>
+
+        <motion.div {...fade(0.6)} className="hero__cta">
+          <button
+            type="button"
+            onClick={() => scrollTo("projects")}
+            className="btn-system btn-system-primary"
+          >
+            View my work
+          </button>
+          <button type="button" onClick={() => scrollTo("contact")} className="btn-system">
+            {site.openToProjects ? "Discuss a project" : "Get in touch"}
+          </button>
+          <a href={site.resumeUrl} download className="btn-system">
+            Résumé
+          </a>
+        </motion.div>
       </div>
-
-      {/* Proof strip — the numbers are the hero */}
-      <motion.div {...rise(0.34)} className="mt-14 sm:mt-16">
-        <div className="proof-strip">
-          <div className="proof-cell">
-            <p className="proof-value">{leetcode.solved}<sup>01</sup></p>
-            <p className="proof-label">problems solved</p>
-          </div>
-          <div className="proof-cell">
-            <p className="proof-value">{leetcode.contest.rating}<sup>02</sup></p>
-            <p className="proof-label">contest rating</p>
-          </div>
-          <div className="proof-cell">
-            <p className="proof-value">{projects.length}<sup>03</sup></p>
-            <p className="proof-label">shipped projects</p>
-          </div>
-          <div className="proof-cell">
-            <p className="proof-value">3<sup>04</sup></p>
-            <p className="proof-label">internships</p>
-          </div>
-        </div>
-        <p className="proof-footnotes">
-          01 leetcode.com/u/{leetcode.handle} · 02 top {leetcode.contest.topPct} globally ·
-          03 detailed below · 04 classplus / ai talent force / bluestack
-        </p>
-      </motion.div>
     </section>
   );
 };

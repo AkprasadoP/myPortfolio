@@ -2,7 +2,12 @@ import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { site } from "@/data/site";
 import { ComicReveal } from "@/components/ui/ComicReveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+
+const links = [
+  { label: "GitHub", text: "github.com/AkprasadoP", href: site.social.github },
+  { label: "LinkedIn", text: "linkedin.com/in/akprasad14", href: site.social.linkedin },
+  { label: "X", text: "x.com/AshishKrPrasad3", href: site.social.x },
+];
 
 export const ContactSection = () => {
   const { toast } = useToast();
@@ -76,105 +81,74 @@ export const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="scroll-mt-24">
-      <SectionHeading ordinal="08" kicker="Open channel" title="Let’s talk" sub="Hiring for backend or full-stack? I’m available now and open to relocating." />
-      <ComicReveal className="panel accent-red">
-        {/* What I'm looking for — the recruiter-facing summary */}
-        <div className="grid border-b border-line sm:grid-cols-3">
-          <div className="border-b border-line p-5 sm:border-b-0 sm:border-r sm:p-7">
-            <p className="meta-label">Looking for</p>
-            <ul className="mt-2 space-y-1">
-              {site.lookingFor.roles.map((role) => (
-                <li key={role} className="text-[15px] font-semibold tracking-tight text-fg">
-                  {role}
-                </li>
+    <section id="contact" className="band band--red">
+      <div className="wrap">
+        <p className="caption-box">Open channel</p>
+        <h2 className="mt-4">
+          <a href={`mailto:${site.email}`} className="talk-link">
+            Let’s talk
+            <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="11" aria-hidden="true">
+              <path d="M12 52 50 14M18 12h34v34" />
+            </svg>
+          </a>
+        </h2>
+
+        <ComicReveal className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-20">
+          <div>
+            <p className="max-w-[32ch] text-2xl font-medium leading-snug tracking-tight">
+              {site.openToProjects
+                ? "Have a well-defined engineering problem? Tell me what it should do and where it is stuck."
+                : "Working on something in backend, AI or real-time systems? I’d like to hear about it."}
+            </p>
+
+            <dl className="mt-9 border-t-2 border-ink text-[17px] leading-relaxed">
+              <div className="grid gap-1 border-b-2 border-ink py-4 sm:grid-cols-[9rem_1fr]">
+                <dt className="font-bold">Now</dt>
+                <dd>{site.currentRole}</dd>
+              </div>
+              <div className="grid gap-1 border-b-2 border-ink py-4 sm:grid-cols-[9rem_1fr]">
+                <dt className="font-bold">Location</dt>
+                <dd>{site.location}</dd>
+              </div>
+              <div className="grid gap-1 border-b-2 border-ink py-4 sm:grid-cols-[9rem_1fr]">
+                <dt className="font-bold">Good at</dt>
+                <dd>
+                  {site.strengths.map((item) => (
+                    <span key={item} className="block">
+                      {item}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+              <div className="grid gap-1 border-b-2 border-ink py-4 sm:grid-cols-[9rem_1fr]">
+                <dt className="font-bold">Email</dt>
+                <dd>
+                  <a href={`mailto:${site.email}`} className="text-link break-all">
+                    {site.email}
+                  </a>
+                </dd>
+              </div>
+              {links.map((link) => (
+                <div key={link.label} className="grid gap-1 border-b-2 border-ink py-4 sm:grid-cols-[9rem_1fr]">
+                  <dt className="font-bold">{link.label}</dt>
+                  <dd>
+                    <a href={link.href} target="_blank" rel="noreferrer" className="text-link break-all">
+                      {link.text}
+                    </a>
+                  </dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </div>
-          <div className="border-b border-line p-5 sm:border-b-0 sm:border-r sm:p-7">
-            <p className="meta-label">Start</p>
-            <p className="mt-2 inline-flex items-center gap-2 text-[15px] font-semibold tracking-tight text-fg">
-              <span className="h-1.5 w-1.5 rounded-full bg-crt" aria-hidden="true" />
-              {site.lookingFor.start}
+
+          <form onSubmit={handleSubmit} className="card self-start p-6 sm:p-9">
+            <p className="text-[17px] leading-relaxed text-muted">
+              Email is fastest. Or leave a message here and it lands straight in
+              my inbox.
             </p>
-          </div>
-          <div className="p-5 sm:p-7">
-            <p className="meta-label">Location</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              {site.lookingFor.location}
-            </p>
-          </div>
-        </div>
-
-        <div className="border-b border-line px-5 py-4 sm:px-7">
-          <p className="meta-label mb-2">Where I add value fastest</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-muted">
-            {site.lookingFor.strengths.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span className="mt-[0.55em] h-1 w-1 shrink-0 rotate-45 bg-spidey-red" aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="space-y-4 text-left font-mono text-sm">
-            <p className="text-xs leading-relaxed text-dim">
-              Email is fastest. Or leave a message with the form and it lands
-              straight in my inbox.
-            </p>
-
-            <div className="divide-y divide-line border-y border-line">
-              <div className="flex items-baseline justify-between gap-4 py-3">
-                <p className="meta-label">email</p>
-                <a
-                  href={`mailto:${site.email}`}
-                  className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-spidey-red hover:decoration-spidey-red"
-                >
-                  {site.email}
-                </a>
-              </div>
-              <div className="flex items-baseline justify-between gap-4 py-3">
-                <p className="meta-label">github</p>
-                <a
-                  href={site.social.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-spidey-red hover:decoration-spidey-red"
-                >
-                  github.com/AkprasadoP
-                </a>
-              </div>
-              <div className="flex items-baseline justify-between gap-4 py-3">
-                <p className="meta-label">linkedin</p>
-                <a
-                  href={site.social.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-spidey-red hover:decoration-spidey-red"
-                >
-                  linkedin.com/in/akprasad14
-                </a>
-              </div>
-              <div className="flex items-baseline justify-between gap-4 py-3">
-                <p className="meta-label">x</p>
-                <a
-                  href={site.social.x}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-spidey-red hover:decoration-spidey-red"
-                >
-                  x.com/AshishKrPrasad3
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <form onSubmit={handleSubmit} className="border border-line">
-            <div className="space-y-4 p-4 sm:p-5">
-              <label className="block text-left">
-                <span className="meta-label">name</span>
+            <div className="mt-6 space-y-5">
+              <label className="block text-[15px] font-bold">
+                Name
                 <input
                   type="text"
                   name="name"
@@ -182,12 +156,11 @@ export const ContactSection = () => {
                   onChange={handleChange}
                   required
                   autoComplete="name"
-                  className="mt-1 w-full border border-line bg-transparent px-3 py-2.5 text-sm text-fg outline-none transition-colors focus:border-spidey-red"
+                  className="field font-normal"
                 />
               </label>
-
-              <label className="block text-left">
-                <span className="meta-label">email</span>
+              <label className="block text-[15px] font-bold">
+                Email
                 <input
                   type="email"
                   name="email"
@@ -195,38 +168,30 @@ export const ContactSection = () => {
                   onChange={handleChange}
                   required
                   autoComplete="email"
-                  className="mt-1 w-full border border-line bg-transparent px-3 py-2.5 text-sm text-fg outline-none transition-colors focus:border-spidey-red"
+                  className="field font-normal"
                 />
               </label>
-
-              <label className="block text-left">
-                <span className="meta-label">message</span>
+              <label className="block text-[15px] font-bold">
+                Message
                 <textarea
                   name="message"
                   value={form.message}
                   onChange={handleChange}
                   required
                   rows={5}
-                  className="mt-1 w-full resize-y border border-line bg-transparent px-3 py-2.5 text-sm text-fg outline-none transition-colors focus:border-spidey-red"
+                  className="field resize-y font-normal"
                 />
               </label>
-
-              <div className="flex items-center justify-between gap-3 pt-1">
-                <p className="font-mono text-[10px] text-dim">
-                  replies within ~48h
-                </p>
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="btn-system btn-system-primary disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {isSubmitting ? "Sending…" : "Send message →"}
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <button type="submit" disabled={isSubmitting} className="btn-system btn-system-primary">
+                  {isSubmitting ? "Sending…" : "Send message"}
                 </button>
+                <p className="text-[15px] text-muted">I reply within about 48 hours.</p>
               </div>
             </div>
           </form>
-        </div>
-      </ComicReveal>
+        </ComicReveal>
+      </div>
     </section>
   );
 };

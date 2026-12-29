@@ -2,31 +2,19 @@ import { Link } from "react-router-dom";
 
 export const NotFound = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-bg px-4 pb-8 text-fg">
-      <div className="panel accent-red w-full max-w-md">
-        <div className="panel-header">
-          <span>ERROR 404</span>
-          <span>no route</span>
-        </div>
-        <div className="space-y-4 p-6 text-left">
-          <p className="font-mono text-sm text-muted">
-            ashish@workbench:~$ open{" "}
-            {typeof window !== "undefined"
-              ? window.location.pathname
-              : "/unknown"}
-          </p>
-          <p className="text-sm font-semibold tracking-tight text-fg">
-            Signal lost.
-          </p>
-          <p className="text-sm leading-relaxed text-muted">
-            That page moved or never existed. Head back — everything real is
-            linked from home.
-          </p>
-          <Link to="/" className="btn-system btn-system-primary inline-flex">
-            return home
-          </Link>
-        </div>
-      </div>
-    </div>
+    <main className="band--red flex min-h-screen flex-col items-start justify-center px-[var(--gutter)] py-16 text-ink">
+      <p className="caption-box">Signal lost</p>
+      <h1 className="mt-4 font-display text-[clamp(7rem,32vw,26rem)] leading-[0.86]">404</h1>
+      <p className="mt-6 max-w-[40ch] text-xl leading-relaxed">
+        Nothing lives at{" "}
+        <span className="break-all font-mono text-[0.9em] font-bold">
+          {typeof window !== "undefined" ? window.location.pathname : "/unknown"}
+        </span>
+        . That page moved or never existed.
+      </p>
+      <Link to="/" className="btn-system btn-system-ink mt-8">
+        Back to the portfolio
+      </Link>
+    </main>
   );
 };

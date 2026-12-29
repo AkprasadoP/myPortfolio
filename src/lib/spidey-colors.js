@@ -1,7 +1,6 @@
 /**
- * Reads the current spidey palette from CSS variables at call time, so the
- * canvas-based effects (background, trail, cursor, bolts, radar) follow the
- * patrol-mode theme swap live.
+ * Reads the pop palette from CSS variables at call time, so the web-shooter
+ * canvas stays in step with the page theme.
  */
 const hexToRgb = (hex) => {
   const clean = hex.replace("#", "");
@@ -17,13 +16,13 @@ export const rgba = ([r, g, b], alpha) =>
 export const spideyColors = () => {
   const cs = getComputedStyle(document.documentElement);
   const red =
-    cs.getPropertyValue("--spidey-red").trim() || "#e62429";
+    cs.getPropertyValue("--pop-red").trim() || "#ff4b3e";
   const blue =
-    cs.getPropertyValue("--spidey-blue").trim() || "#1f75fe";
+    cs.getPropertyValue("--pop-blue").trim() || "#93b2ff";
   return {
     red,
     blue,
-    redRGB: hexToRgb(red) ?? [230, 36, 41],
-    blueRGB: hexToRgb(blue) ?? [31, 117, 254],
+    redRGB: hexToRgb(red) ?? [255, 75, 62],
+    blueRGB: hexToRgb(blue) ?? [147, 178, 255],
   };
 };

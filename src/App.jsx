@@ -1,12 +1,11 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { useState } from "react";
+import { MotionConfig } from "framer-motion";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
 import { Toaster } from "@/components/ui/toaster";
-import { WebNoir } from "@/components/ui/WebNoir";
 import { SuitUp } from "@/components/ui/SuitUp";
 import { KonamiWatcher } from "@/components/ui/KonamiWatcher";
-import { MixtapePlayer } from "@/components/MixtapePlayer";
 import { CommandPalette } from "@/components/CommandPalette";
 
 function App() {
@@ -14,8 +13,7 @@ function App() {
   const [suitSeq, setSuitSeq] = useState(0);
 
   return (
-    <>
-      <WebNoir />
+    <MotionConfig reducedMotion="user">
       {suitSeq > 0 && <SuitUp key={`suit-${suitSeq}`} />}
       <KonamiWatcher onMatch={() => setSuitSeq((s) => s + 1)} />
       <Toaster />
@@ -25,9 +23,8 @@ function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
-      <MixtapePlayer />
       <CommandPalette />
-    </>
+    </MotionConfig>
   );
 }
 

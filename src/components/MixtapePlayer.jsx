@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { onSystem, EV } from "@/lib/system-bus";
 import "./MixtapePlayer.css";
 
@@ -30,8 +31,7 @@ const formatTime = (secs) => {
 
 const shortTitle = (title) => {
   if (!title) return "—";
-  const base = title.split(" — ")[0].trim();
-  return base.toUpperCase();
+  return title.split(" — ")[0].trim();
 };
 
 export const MixtapePlayer = () => {
@@ -167,21 +167,14 @@ export const MixtapePlayer = () => {
         >
           <span className="inline-flex min-w-0 items-center gap-1.5">
             <span
-              className={[
-                "deck__bezel-dot",
-                playing ? "deck__bezel-dot--live" : "",
-              ]
-                .filter(Boolean)
-                .join(" ")}
+              className={playing ? "deck__disc deck__disc--spin" : "deck__disc"}
+              aria-hidden="true"
             />
-            <span className="deck__bezel-brand">walkman</span>
+            <span className="deck__bezel-brand">Walkman</span>
             {!expanded && (
               <span className="deck__bezel-now">
-                <span className="deck__bezel-glyph" aria-hidden="true">
-                  {playing ? "Ⅱ" : "▶"}
-                </span>
                 <span className="deck__bezel-track">
-                  {hasTracks ? shortTitle(track?.title) : "EMPTY"}
+                  {hasTracks ? shortTitle(track?.title) : "Empty"}
                 </span>
               </span>
             )}
@@ -201,23 +194,22 @@ export const MixtapePlayer = () => {
                 disabled={!hasTracks}
                 aria-label={playing ? "Pause" : "Play"}
               >
-                {playing ? "[Ⅱ]" : "[▶]"}
+                {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
               </button>
 
               <div className="deck__copy">
                 {playing ? (
                   <>
-                    <p className="deck__label">currently playing:</p>
+                    <p className="deck__label">Now playing</p>
                     <p className="deck__track">
                       {track ? track.title : "— no cassette —"}
                     </p>
                   </>
                 ) : (
                   <>
-                    <p className="deck__label">status</p>
-                    <p className="deck__paused">PLAYER PAUSED</p>
+                    <p className="deck__label">Paused</p>
                     {track && (
-                      <p className="deck__track" style={{ marginTop: "0.2rem" }}>
+                      <p className="deck__track">
                         {track.title}
                       </p>
                     )}
@@ -253,7 +245,7 @@ export const MixtapePlayer = () => {
 
             <div className="deck__footer-row">
               <div className="deck__vol" aria-label="Volume">
-                <span>VOL</span>
+                <span>Volume</span>
                 <div className="deck__vol-bars">
                   {Array.from({ length: VOL_STEPS }, (_, i) => {
                     const level = i + 1;
@@ -284,7 +276,7 @@ export const MixtapePlayer = () => {
                   disabled={!hasTracks}
                   aria-label="Previous track"
                 >
-                  ◀
+                  <SkipBack size={14} fill="currentColor" />
                 </button>
                 <button
                   type="button"
@@ -293,7 +285,7 @@ export const MixtapePlayer = () => {
                   disabled={!hasTracks}
                   aria-label="Next track"
                 >
-                  ▶
+                  <SkipForward size={14} fill="currentColor" />
                 </button>
               </div>
             </div>

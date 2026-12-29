@@ -12,13 +12,13 @@ import { CSS2DRenderer, CSS2DObject } from "three/addons/renderers/CSS2DRenderer
  */
 
 const COLORS = {
-  fill: 0x0d0f14,
-  edge: 0x3a4152,
-  edgeDim: 0x2a3040,
-  red: 0xd42a33,
-  blue: 0x5b7fe0,
-  ground: 0x1b1f29,
-  groundSub: 0x12151c,
+  fill: 0x1d1d26,
+  edge: 0x6a6a7a,
+  edgeDim: 0x44444f,
+  red: 0xff4b3e,
+  blue: 0x93b2ff,
+  ground: 0x33333f,
+  groundSub: 0x20202a,
 };
 
 // x/z footprint centre, w/d footprint, h height
@@ -67,7 +67,7 @@ export const createArchScene = (container, { reducedMotion = false, interactive 
   container.appendChild(labels.domElement);
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x0a0c10, 14, 26);
+  scene.fog = new THREE.Fog(0x101016, 14, 26);
 
   const camera = new THREE.PerspectiveCamera(30, width() / height(), 0.1, 100);
   const target = new THREE.Vector3(-0.6, 0.7, 0.2);
@@ -100,7 +100,7 @@ export const createArchScene = (container, { reducedMotion = false, interactive 
   const key = new THREE.DirectionalLight(0xffffff, 0.9);
   key.position.set(5, 10, 6);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0x5b7fe0, 0.5);
+  const rim = new THREE.DirectionalLight(0x93b2ff, 0.5);
   rim.position.set(-8, 4, -6);
   scene.add(rim);
 
