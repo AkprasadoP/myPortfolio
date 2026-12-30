@@ -50,7 +50,7 @@ export const HeroSection = () => {
             animate={{ clipPath: "inset(0% 0% 0% 0% round 20px)" }}
             transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
           >
-            <img src={site.portraitImage} alt={`Portrait of ${site.name}`} width="864" height="1376" />
+            <img src={site.portraitImage} alt={`Portrait of ${site.name}`} width="960" height="1529" />
             <figcaption className="hero__tag">
               <span>SDE-1</span>
               <span className="inline-flex items-center gap-2">

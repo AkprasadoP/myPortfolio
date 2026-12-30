@@ -31,7 +31,7 @@ export const site = {
   email: "akprasad07mm@gmail.com",
   resumeUrl: "/projects/AshishPrasad.pdf",
   profileImage: "/projects/profile.jpeg",
-  // the same photo, cropped and printed in ink, red and paper for the hero
+  // cut-out photo in its own colours on the theme red, for the hero
   portraitImage: "/projects/portrait.jpg",
   ticker: [
     "SDE-1 at Classplus",
